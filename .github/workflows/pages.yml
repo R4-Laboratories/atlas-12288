@@ -1,0 +1,158 @@
+name: Deploy Documentation to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - 'docs-src/**'
+      - 'lean/**/*.lean'
+      - 'ffi/**/*.h'
+      - 'ffi/**/*.c'
+      - 'pkg/**'
+      - 'runtime/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+        
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc make
+          
+      - name: Build documentation
+        run: |
+          cd docs-src
+          make clean
+          make build
+          
+      - name: Generate API docs for each language
+        run: |
+          # Create API documentation stubs for each language
+          cd docs-src
+          
+          # Go API
+          cat > api/go-api.md << 'EOF'
+          # Go API Reference
+          
+          ## Package: `github.com/atlas-12288/uor`
+          
+          ### Functions
+          
+          - `Initialize()` - Initialize the UOR system
+          - `Finalize()` - Clean up resources
+          - `GetPages() uint32` - Returns 48
+          - `GetBytes() uint32` - Returns 256
+          - `GetRClasses() uint32` - Returns 96
+          - `R96Classify(b byte) byte` - Classify byte to resonance class
+          - `PhiEncode(page, byte byte) uint32` - Encode coordinates
+          - `PhiPage(code uint32) byte` - Extract page from code
+          - `PhiByte(code uint32) byte` - Extract byte from code
+          - `TruthZero(budget int32) bool` - Check if budget is zero
+          - `TruthAdd(a, b int32) bool` - Check if sum is zero
+          EOF
+          
+          # Python API
+          cat > api/python-api.md << 'EOF'
+          # Python API Reference
+          
+          ## Module: `uor`
+          
+          ### Functions
+          
+          - `pages() -> int` - Returns 48
+          - `bytes() -> int` - Returns 256
+          - `rclasses() -> int` - Returns 96
+          - `r96_classify(b: int) -> int` - Classify byte to resonance class
+          - `phi_encode(page: int, byte: int) -> int` - Encode coordinates
+          - `phi_page(code: int) -> int` - Extract page from code
+          - `phi_byte(code: int) -> int` - Extract byte from code
+          - `truth_zero(budget: int) -> bool` - Check if budget is zero
+          - `truth_add(a: int, b: int) -> bool` - Check if sum is zero
+          EOF
+          
+          # Rust API
+          cat > api/rust-api.md << 'EOF'
+          # Rust API Reference
+          
+          ## Crate: `uor_ffi`
+          
+          ### Functions
+          
+          - `pages() -> u32` - Returns 48
+          - `bytes() -> u32` - Returns 256
+          - `rclasses() -> u32` - Returns 96
+          - `r96_classify(b: u8) -> u8` - Classify byte to resonance class
+          - `phi_encode(page: u8, byte: u8) -> u32` - Encode coordinates
+          - `phi_page(code: u32) -> u8` - Extract page from code
+          - `phi_byte(code: u32) -> u8` - Extract byte from code
+          - `truth_zero(budget: i32) -> bool` - Check if budget is zero
+          - `truth_add(a: i32, b: i32) -> bool` - Check if sum is zero
+          EOF
+          
+          # Node.js API
+          cat > api/node-api.md << 'EOF'
+          # Node.js API Reference
+          
+          ## Module: `uor-ffi`
+          
+          ### Functions
+          
+          - `pages(): number` - Returns 48
+          - `bytes(): number` - Returns 256
+          - `rclasses(): number` - Returns 96
+          - `r96Classify(b: number): number` - Classify byte to resonance class
+          - `phiEncode(page: number, byte: number): number` - Encode coordinates
+          - `phiPage(code: number): number` - Extract page from code
+          - `phiByte(code: number): number` - Extract byte from code
+          - `truthZero(budget: number): boolean` - Check if budget is zero
+          - `truthAdd(a: number, b: number): boolean` - Check if sum is zero
+          EOF
+          
+          # Create guides index
+          cat > guides/index.md << 'EOF'
+          # Guides
+          
+          ## Available Guides
+          
+          - [Mathematical Background](mathematics.md) - Theoretical foundations
+          - [Implementation Guide](implementation.md) - Technical details
+          - [Build System](build.md) - Using the Makefile hierarchy
+          - [Language Bindings](bindings.md) - Using various interfaces
+          EOF
+          
+          # Rebuild with new files
+          make build
+          
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./docs
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
