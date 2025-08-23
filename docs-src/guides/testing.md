@@ -359,7 +359,7 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
         language: [go, rust, python, node]
     
-    runs-on: ${{ matrix.os }}
+    runs-on: {% raw %}${{ matrix.os }}{% endraw %}
     
     steps:
       - uses: actions/checkout@v3
@@ -373,7 +373,7 @@ jobs:
         run: |
           make all
           make test
-          make -C runtime/${{ matrix.language }} test
+          make -C runtime/{% raw %}${{ matrix.language }}{% endraw %} test
 ```
 
 ### Test Coverage

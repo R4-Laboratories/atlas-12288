@@ -55,7 +55,7 @@ int main() {
     
     // 3. Φ Boundary Encoding
     printf("3. Φ Boundary Encoding:\n");
-    uint8_t test_coords[][2] = {{0, 0}, {3, 16}, {47, 255}, {12, 128}};
+    uint8_t test_coords[][2] = {% raw %}{{0, 0}, {3, 16}, {47, 255}, {12, 128}}{% endraw %};
     for (int i = 0; i < 4; i++) {
         uint8_t page = test_coords[i][0];
         uint8_t byte = test_coords[i][1];
@@ -84,7 +84,7 @@ int main() {
     }
     
     printf("\n   Addition conservation:\n");
-    int32_t pairs[][2] = {{5, -5}, {0, 0}, {3, 7}, {-10, 10}};
+    int32_t pairs[][2] = {% raw %}{{5, -5}, {0, 0}, {3, 7}, {-10, 10}}{% endraw %};
     for (int i = 0; i < 4; i++) {
         int32_t a = pairs[i][0], b = pairs[i][1];
         uint8_t conserved = lean_uor_truth_add(a, b);
@@ -189,7 +189,7 @@ func main() {
 	
 	// 3. Φ Boundary Encoding
 	fmt.Println("3. Φ Boundary Encoding:")
-	testCoords := [][]byte{{0, 0}, {3, 16}, {47, 255}, {12, 128}}
+	testCoords := [][]byte{% raw %}{{0, 0}, {3, 16}, {47, 255}, {12, 128}}{% endraw %}
 	for _, coord := range testCoords {
 		page, byteVal := coord[0], coord[1]
 		
@@ -221,7 +221,7 @@ func main() {
 	}
 	
 	fmt.Println("\n   Addition conservation:")
-	pairs := [][]int32{{5, -5}, {0, 0}, {3, 7}, {-10, 10}}
+	pairs := [][]int32{% raw %}{{5, -5}, {0, 0}, {3, 7}, {-10, 10}}{% endraw %}
 	for _, pair := range pairs {
 		a, b := pair[0], pair[1]
 		conserved := uor.TruthAdd(a, b)
