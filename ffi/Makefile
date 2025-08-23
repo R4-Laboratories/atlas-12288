@@ -57,7 +57,7 @@ headers:
 # Build test executable - minimal version without Lean runtime dependencies
 $(FFI_TEST_BIN): $(FFI_TEST_SRC) | $(BIN_DIR)
 	@echo "Building FFI test suite..."
-	@gcc -I./ffi/c -o $@ $<
+	@$(CC) -I./ffi/c -o $@ $<
 	@echo "FFI test built: $@"
 
 # The minimal FFI test provides verification functionality

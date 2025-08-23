@@ -39,6 +39,11 @@ jobs:
       run: |
         brew install make gcc
     
+    - name: Install dependencies (Windows)
+      if: matrix.os == 'windows-latest'
+      run: |
+        choco install mingw make
+    
     - name: Build pure C tests
       run: make -C ffi test-pure
     
