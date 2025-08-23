@@ -17,7 +17,9 @@
           ["/workspaces/atlas-12288/.lake/build/lib/lean/UOR/Prime/Structure.olean",
            "17989297976101228823"]]]]]]],
     ["libs",
-     [["import dynlibs", "1723"],
+     [["import dynlibs",
+       [["/workspaces/atlas-12288/.lake/build/lib/lean/UOR_Prime_Structure.so",
+         "11326516736694277790"]]],
       ["package external libraries", "1723"],
       ["module dynlibs", "1723"],
       ["module plugins", "1723"]]]]],
@@ -26,4 +28,4 @@
   ["/workspaces/atlas-12288/lean/UOR/Atlas/Core.lean", "3909221201770682527"],
   ["options", "1723"],
   ["Module.leanArgs: #[]", "1723"]],
- "depHash": "12922844357735455470"}
+ "depHash": "16771096923725627344"}

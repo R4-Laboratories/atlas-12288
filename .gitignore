@@ -1,0 +1,179 @@
+# Build artifacts
+build/
+dist/
+out/
+target/
+*.o
+*.so
+*.a
+*.dll
+*.dylib
+*.lib
+*.exe
+
+# Lean
+.lake/
+lean_packages/
+*.olean
+*.ilean
+*.c.tmp
+
+# FFI/C/C++
+*.gch
+*.pch
+*.out
+*.app
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile.cmake
+compile_commands.json
+
+# Go
+*.test
+*.out
+go.sum
+vendor/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.Python
+env/
+venv/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+htmlcov/
+.hypothesis/
+*.cover
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+# Rust
+Cargo.lock
+**/*.rs.bk
+*.pdb
+debug/
+target/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+*.tgz
+.yarn-integrity
+.env
+.env.test
+.env.production
+.env.local
+build/Release
+.node-gyp/
+
+# IDE and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+tmp/
+temp/
+
+# Test coverage
+coverage/
+*.lcov
+.nyc_output/
+
+# Documentation build
+docs/_build/
+docs/.doctrees/
+site/
+
+# pkg-config temporary files
+*.pc.tmp
+
+# Core dumps
+core
+core.*
+vgcore.*
+
+# Profiling
+*.prof
+gmon.out
+callgrind.out.*
+perf.data
+perf.data.old
+
+# Valgrind
+*.memcheck
+*.valgrind
+
+# Dependencies downloaded at build time
+.deps/
+.libs/
+
+# Local configuration
+.env.local
+.envrc
+.direnv/
+
+# Generated files
+generated/
+gen/
+
+# Archives
+*.tar
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.zip
+*.rar
+*.7z
+
+# Ignore build directories at any level
+**/build/
+**/dist/
+**/target/
+**/.lake/

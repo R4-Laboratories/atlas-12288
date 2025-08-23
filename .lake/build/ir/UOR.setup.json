@@ -1,4 +1,7 @@
-{"plugins": [],
+{"plugins":
+ ["/workspaces/atlas-12288/.lake/build/lib/lean/UOR_Prime_Structure.so",
+  "/workspaces/atlas-12288/.lake/build/lib/lean/UOR_Atlas_Core.so",
+  "/workspaces/atlas-12288/.lake/build/lib/lean/UOR_FFI_CAPI.so"],
  "options": {},
  "name": "UOR",
  "isModule": false,

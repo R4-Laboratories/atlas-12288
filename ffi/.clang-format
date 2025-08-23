@@ -1,0 +1,37 @@
+# Clang-Format Configuration for UOR FFI C Code
+# Based on Google style with modifications for mathematical code
+
+BasedOnStyle: Google
+IndentWidth: 2
+ColumnLimit: 80
+AlignAfterOpenBracket: Align
+AlignConsecutiveAssignments: true
+AlignConsecutiveDeclarations: true
+AlignTrailingComments: true
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: false
+AlwaysBreakAfterReturnType: None
+BreakBeforeBraces: Attach
+CommentPragmas: '^ (IWYU pragma:|lint)'
+DerivePointerAlignment: false
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex:           '^<stdint\.h>'
+    Priority:        1
+  - Regex:           '^<std.*\.h>'
+    Priority:        2
+  - Regex:           '^<lean/.*>'
+    Priority:        3
+  - Regex:           '^".*"'
+    Priority:        4
+IndentCaseLabels: true
+IndentPPDirectives: None
+MaxEmptyLinesToKeep: 1
+PointerAlignment: Right
+ReflowComments: true
+SortIncludes: true
+SpaceAfterCStyleCast: false
+SpaceBeforeAssignmentOperators: true
+SpaceBeforeParens: ControlStatements
+SpacesInCStyleCastParentheses: false
+UseTab: Never

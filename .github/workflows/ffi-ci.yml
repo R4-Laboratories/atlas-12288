@@ -1,0 +1,221 @@
+name: FFI CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'ffi/**'
+      - 'pkg/**'
+      - '.github/workflows/ffi-ci.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'ffi/**'
+      - 'pkg/**'
+
+jobs:
+  # Test pure C implementation
+  test-pure-c:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Install dependencies (Ubuntu)
+      if: matrix.os == 'ubuntu-latest'
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y gcc make clang-format
+    
+    - name: Install dependencies (macOS)
+      if: matrix.os == 'macos-latest'
+      run: |
+        brew install gcc make clang-format
+    
+    - name: Test pure C implementation
+      run: |
+        cd ffi
+        make test-pure
+        make lint || true
+    
+    - name: Build examples
+      run: |
+        cd ffi/examples
+        make all
+
+  # Test Python bindings
+  test-python:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ['3.8', '3.9', '3.10', '3.11']
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    
+    - name: Install dependencies
+      run: |
+        cd pkg/python
+        pip install -e .
+        pip install pytest
+    
+    - name: Run tests
+      run: |
+        cd pkg/python
+        python -m pytest test/ -v
+
+  # Test Go bindings
+  test-go:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        go-version: ['1.19', '1.20', '1.21']
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Go ${{ matrix.go-version }}
+      uses: actions/setup-go@v4
+      with:
+        go-version: ${{ matrix.go-version }}
+    
+    - name: Test Go bindings
+      run: |
+        cd pkg/go
+        make test
+    
+    - name: Run benchmarks
+      run: |
+        cd pkg/go
+        make bench
+
+  # Test Rust bindings
+  test-rust:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        rust-version: [stable, beta]
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Rust ${{ matrix.rust-version }}
+      uses: actions-rs/toolchain@v1
+      with:
+        toolchain: ${{ matrix.rust-version }}
+        override: true
+    
+    - name: Build and test
+      run: |
+        cd pkg/rust
+        cargo build --release
+        cargo test --release
+    
+    - name: Run clippy
+      run: |
+        cd pkg/rust
+        cargo clippy -- -D warnings
+
+  # Test Node.js bindings
+  test-node:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        node-version: ['16', '18', '20']
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+    
+    - name: Install dependencies
+      run: |
+        cd pkg/node
+        npm install
+    
+    - name: Build native addon
+      run: |
+        cd pkg/node
+        npm run build
+    
+    - name: Run tests
+      run: |
+        cd pkg/node
+        npm test
+
+  # Docker build test
+  docker-build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Build Docker image
+      run: |
+        docker build -f ffi/Dockerfile -t uor-ffi .
+    
+    - name: Run Docker tests
+      run: |
+        docker run --rm uor-ffi make -C ffi test-pure
+
+  # Lean build (optional, may fail due to dependencies)
+  lean-build:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Install Lean
+      run: |
+        curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+        echo "$HOME/.elan/bin" >> $GITHUB_PATH
+    
+    - name: Build Lean modules
+      run: |
+        lake build UOR || true
+    
+    - name: Build FFI with Lean
+      run: |
+        cd ffi
+        make build || true
+
+  # Release artifacts
+  release:
+    needs: [test-pure-c, test-python, test-go, test-rust]
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Create release bundle
+      run: |
+        cd ffi
+        ./create_bundle.sh || true
+        tar czf uor-ffi-bundle.tar.gz \
+          c/*.h c/*.c \
+          examples/ \
+          Makefile README.md \
+          ../pkg/
+    
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v3
+      with:
+        name: uor-ffi-bundle
+        path: ffi/uor-ffi-bundle.tar.gz

@@ -17,11 +17,15 @@
           ["/workspaces/atlas-12288/.lake/build/lib/lean/UOR/Prime/Structure.olean",
            "17989297976101228823"]]],
         ["UOR.Atlas.Core:olean",
-         [["UOR.Atlas.Core:deps", "14037085337051286682"],
+         [["UOR.Atlas.Core:deps", "17268048499439537901"],
           ["/workspaces/atlas-12288/.lake/build/lib/lean/UOR/Atlas/Core.olean",
            "14279919320704402456"]]]]]]],
     ["libs",
-     [["import dynlibs", "1723"],
+     [["import dynlibs",
+       [["/workspaces/atlas-12288/.lake/build/lib/lean/UOR_Prime_Structure.so",
+         "11326516736694277790"],
+        ["/workspaces/atlas-12288/.lake/build/lib/lean/UOR_Atlas_Core.so",
+         "4050528261966377556"]]],
       ["package external libraries", "1723"],
       ["module dynlibs", "1723"],
       ["module plugins", "1723"]]]]],
@@ -30,4 +34,4 @@
   ["/workspaces/atlas-12288/lean/UOR/FFI/CAPI.lean", "1090241190640132590"],
   ["options", "1723"],
   ["Module.leanArgs: #[]", "1723"]],
- "depHash": "4306088815943549401"}
+ "depHash": "9224264126087499308"}
