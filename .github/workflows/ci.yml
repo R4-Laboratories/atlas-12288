@@ -18,21 +18,11 @@ jobs:
       with:
         toolchain: stable
     
-    - name: Build Lean library
-      run: lake build
+    - name: Build and test all components
+      run: make all
     
-    - name: Run Lean CLI verification
-      run: |
-        .lake/build/bin/uor-verify
-        test $? -eq 0
-    
-    - name: Build C test
-      run: |
-        cc -Iffi/c -L.lake/build/lib tests/c/test_ffi.c -o tests/c/test_ffi \
-           -lUOR -lLean -lpthread -ldl
-    
-    - name: Run C test
-      run: ./tests/c/test_ffi
+    - name: Run verification check
+      run: make check
     
   test-go:
     runs-on: ubuntu-latest
@@ -50,12 +40,10 @@ jobs:
         toolchain: stable
     
     - name: Build Lean library
-      run: lake build
+      run: make lean
     
     - name: Test Go wrapper
-      run: |
-        cd runtime/go
-        go test ./...
+      run: make -C runtime/go test
     
   test-rust:
     runs-on: ubuntu-latest
@@ -70,7 +58,7 @@ jobs:
         toolchain: stable
     
     - name: Build Lean library
-      run: lake build
+      run: make lean
     
     - name: Setup Rust
       uses: actions-rs/toolchain@v1
@@ -78,9 +66,7 @@ jobs:
         toolchain: stable
     
     - name: Test Rust wrapper
-      run: |
-        cd runtime/rust
-        cargo test
+      run: make -C runtime/rust test
     
   test-node:
     runs-on: ubuntu-latest
@@ -98,14 +84,7 @@ jobs:
         toolchain: stable
     
     - name: Build Lean library
-      run: lake build
-    
-    - name: Install Node dependencies
-      run: |
-        cd runtime/node
-        npm install
+      run: make lean
     
     - name: Test Node wrapper
-      run: |
-        cd runtime/node
-        npm test
+      run: make -C runtime/node test

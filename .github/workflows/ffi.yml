@@ -54,7 +54,7 @@ jobs:
       run: make -C ffi pkg-config
     
     - name: Upload artifacts
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: ffi-headers-${{ matrix.os }}
         path: |
@@ -81,15 +81,11 @@ jobs:
     - name: Build Lean modules
       run: lake build UOR
     
-    - name: Test FFI symbol exports
-      run: |
-        chmod +x ffi/simple_test.sh
-        ./ffi/simple_test.sh || true
+    - name: Test FFI components
+      run: make -C ffi test
     
-    - name: Build static library
-      run: |
-        chmod +x ffi/build_lean_static.sh
-        ./ffi/build_lean_static.sh || true
+    - name: Verify FFI headers
+      run: make -C ffi headers
 
   benchmark:
     name: Performance Benchmark
@@ -110,16 +106,14 @@ jobs:
         make all
     
     - name: Run benchmarks
-      run: |
-        cd ffi/examples
-        ./advanced > benchmark.txt
-        cat benchmark.txt
+      run: make -C ffi benchmark
     
     - name: Save benchmark results
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: benchmark-results
         path: ffi/examples/benchmark.txt
+        if-no-files-found: warn
 
   docker-build:
     name: Docker Build

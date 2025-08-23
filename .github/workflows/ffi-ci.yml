@@ -36,15 +36,13 @@ jobs:
         brew install gcc make clang-format
     
     - name: Test pure C implementation
-      run: |
-        cd ffi
-        make test-pure
-        make lint || true
+      run: make -C ffi test-pure
+    
+    - name: Lint C code
+      run: make -C ffi lint || true
     
     - name: Build examples
-      run: |
-        cd ffi/examples
-        make all
+      run: make -C ffi/examples all
 
   # Test Python bindings
   test-python:
@@ -90,14 +88,10 @@ jobs:
         go-version: ${{ matrix.go-version }}
     
     - name: Test Go bindings
-      run: |
-        cd pkg/go
-        make test
+      run: make -C pkg/go test
     
     - name: Run benchmarks
-      run: |
-        cd pkg/go
-        make bench
+      run: make -C pkg/go bench
 
   # Test Rust bindings
   test-rust:
@@ -215,7 +209,7 @@ jobs:
           ../pkg/
     
     - name: Upload artifacts
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: uor-ffi-bundle
         path: ffi/uor-ffi-bundle.tar.gz
