@@ -1,0 +1,204 @@
+# UOR Prime Structure FFI
+
+A Lean 4 implementation of the Prime Structure/Φ-Atlas-12288 mathematical framework with FFI bindings for multiple languages.
+
+## Overview
+
+This project implements the core mathematical concepts from the Universal Object Reference (UOR) Prime Structure specification, providing:
+
+- **12,288-element structure** (48×256) representing the fundamental mathematical object
+- **R96 resonance classifier** mapping 256 byte values to 96 resonance classes (3/8 compression)
+- **Φ boundary encoding** for page/byte coordinate packing
+- **Truth ≙ conservation** budget semantics
+- **Multi-language FFI** supporting Go, Rust, Node.js, and C
+
+## Mathematical Background
+
+The Prime Structure is built on several key mathematical principles:
+
+- **Unity Constraint**: α₄α₅ = 1 creating fundamental symmetries
+- **96 Resonance Classes**: Exactly 96 distinct values from 8-bit patterns
+- **Conservation Laws**: Triple-cycle invariant with sum 687.110133...
+- **Holographic Duality**: Bulk↔boundary correspondence via master isomorphism Φ
+
+For detailed mathematical context, see the `/context` directory documentation.
+
+## Repository Structure
+
+```
+/
+├─ README.md                         # This file
+├─ lean-toolchain                     # Lean version specification
+├─ lakefile.lean                      # Build configuration
+├─ lean/
+│  └─ UOR/
+│     ├─ Prime/
+│     │  └─ Structure.lean           # 48×256 boundary + R96 (core math)
+│     ├─ Atlas/
+│     │  └─ Core.lean                # Φ-Atlas-12288 record instance
+│     ├─ FFI/
+│     │  └─ CAPI.lean                # Exported C ABI
+│     └─ Verify/
+│        └─ CLI.lean                 # CLI for testing
+├─ ffi/
+│  └─ c/
+│     ├─ uor_ffi.h                   # C header: stable ABI
+│     └─ uor_init.c                  # Lean runtime initialization
+├─ runtime/
+│  ├─ go/uorffi/uorffi.go            # Go wrapper
+│  ├─ rust/src/lib.rs                # Rust FFI wrapper
+│  └─ node/
+│     ├─ package.json
+│     └─ index.ts                    # Node.js wrapper
+├─ tests/
+│  └─ c/test_ffi.c                   # C smoke test
+└─ context/                          # Mathematical documentation
+   ├─ prime-structure.md
+   ├─ prime-structure-2.md
+   ├─ prime-structure-and-atlas.lean
+   └─ ...
+```
+
+## Building
+
+### Prerequisites
+
+- Lean 4 (stable release)
+- C compiler (gcc/clang)
+- Optional: Go, Rust, Node.js for language-specific wrappers
+
+### Build Steps
+
+1. **Build Lean library and CLI**:
+```bash
+lake build
+```
+
+Artifacts will be generated under `.lake/build/lib/` (libUOR.{a,so,dylib})
+
+2. **Build and run CLI verification**:
+```bash
+.lake/build/bin/uor-verify
+echo $?  # Should output 0 for success
+```
+
+3. **Build C smoke test** (optional):
+```bash
+cc -Iffi/c -L.lake/build/lib tests/c/test_ffi.c -o tests/c/test_ffi \
+   -lUOR -lLean -lpthread -ldl
+./tests/c/test_ffi  # Should output "OK"
+```
+
+## API Reference
+
+### Constants
+
+- `lean_uor_pages()` → 48 (number of pages)
+- `lean_uor_bytes()` → 256 (bytes per page)
+- `lean_uor_rclasses()` → 96 (resonance classes)
+- `lean_uor_abi_version()` → 1 (ABI version)
+
+### R96 Classifier
+
+- `lean_uor_r96_classify(b)` → [0,95]
+  - Returns the resonance class for byte `b`
+
+### Φ Boundary Encoding
+
+- `lean_uor_phi_encode(page, byte)` → 32-bit code
+  - Packs (page, byte) as `(page << 8) | byte`
+- `lean_uor_phi_page(code)` → page (mod 48)
+  - Extracts page component
+- `lean_uor_phi_byte(code)` → byte
+  - Extracts byte component (low 8 bits)
+
+### Truth ≙ Conservation
+
+- `lean_uor_truth_zero(budget)` → 0/1
+  - Returns 1 if budget equals 0 (truth)
+- `lean_uor_truth_add(a, b)` → 0/1
+  - Returns 1 if `a + b == 0` (additive conservation)
+
+## Language-Specific Usage
+
+### Go
+```go
+import "path/to/runtime/go/uorffi"
+
+func main() {
+    fmt.Println("Pages:", uorffi.Pages())         // 48
+    fmt.Println("R96(255):", uorffi.R96(255))     // Returns class in [0,95]
+    code := uorffi.PhiEncode(3, 16)
+    fmt.Println("Page:", uorffi.PhiPage(code))    // 3
+    fmt.Println("Byte:", uorffi.PhiByte(code))    // 16
+}
+```
+
+### Rust
+```rust
+use uor_ffi;
+
+fn main() {
+    println!("Pages: {}", uor_ffi::pages());       // 48
+    println!("R96(255): {}", uor_ffi::r96(255));   // Class in [0,95]
+    let code = uor_ffi::phi_encode(3, 16);
+    println!("Page: {}", uor_ffi::phi_page(code)); // 3
+    println!("Byte: {}", uor_ffi::phi_byte(code)); // 16
+}
+```
+
+### Node.js
+```javascript
+import * as uor from './runtime/node/index.js';
+
+console.log('Pages:', uor.Pages());         // 48
+console.log('R96(255):', uor.R96(255));     // Class in [0,95]
+const code = uor.PhiEncode(3, 16);
+console.log('Page:', uor.PhiPage(code));    // 3
+console.log('Byte:', uor.PhiByte(code));    // 16
+```
+
+## Mathematical Significance
+
+The FFI exposes key invariants from the Prime Structure formalization:
+
+1. **R96 Compression**: The 96/256 = 3/8 ratio is a universal compression bound
+2. **Page Structure**: 48-periodic organization emerges from unity constraint
+3. **Conservation Laws**: Truth ≙ conservation at budget 0
+4. **Holographic Principle**: Boundary encodes bulk information
+
+## Testing
+
+Run the verification suite:
+```bash
+# Lean internal tests
+lake build uor-verify && .lake/build/bin/uor-verify
+
+# C tests
+./tests/c/test_ffi
+
+# Language-specific tests (if runtime built)
+cd runtime/go && go test
+cd runtime/rust && cargo test
+cd runtime/node && npm test
+```
+
+## Contributing
+
+Contributions should maintain the mathematical integrity of the Prime Structure invariants. Key requirements:
+
+- Preserve R96 count (exactly 96 resonance classes)
+- Maintain unity constraint α₄α₅ = 1
+- Ensure conservation laws hold
+- Document any new mathematical insights
+
+## License
+
+This implementation follows the specifications provided in the context documentation. See individual files for specific licensing information.
+
+## References
+
+- Prime Structure Formalization (context/prime-structure.md)
+- Holographic Resonance Framework (context/holographic-resonance-framework.md)
+- Lean 4 Formalization (context/prime-structure-and-atlas.lean)
+- FFI Specification (context/ffi.md)

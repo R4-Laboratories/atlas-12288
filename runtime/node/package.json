@@ -1,0 +1,20 @@
+{
+  "name": "uor-ffi-node",
+  "version": "1.0.0",
+  "description": "Node.js FFI wrapper for UOR Prime Structure",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "ffi-napi": "^4.0.3"
+  },
+  "devDependencies": {
+    "@types/ffi-napi": "^4.0.7",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "author": "",
+  "license": "MIT"
+}

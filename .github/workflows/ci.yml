@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Lean
+      uses: leanprover/lean-action@v1
+      with:
+        toolchain: stable
+    
+    - name: Build Lean library
+      run: lake build
+    
+    - name: Run Lean CLI verification
+      run: |
+        .lake/build/bin/uor-verify
+        test $? -eq 0
+    
+    - name: Build C test
+      run: |
+        cc -Iffi/c -L.lake/build/lib tests/c/test_ffi.c -o tests/c/test_ffi \
+           -lUOR -lLean -lpthread -ldl
+    
+    - name: Run C test
+      run: ./tests/c/test_ffi
+    
+  test-go:
+    runs-on: ubuntu-latest
+    needs: build
+    
+    steps:
+    - uses: actions/checkout@v3
+    - uses: actions/setup-go@v4
+      with:
+        go-version: '1.21'
+    
+    - name: Setup Lean
+      uses: leanprover/lean-action@v1
+      with:
+        toolchain: stable
+    
+    - name: Build Lean library
+      run: lake build
+    
+    - name: Test Go wrapper
+      run: |
+        cd runtime/go
+        go test ./...
+    
+  test-rust:
+    runs-on: ubuntu-latest
+    needs: build
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Lean
+      uses: leanprover/lean-action@v1
+      with:
+        toolchain: stable
+    
+    - name: Build Lean library
+      run: lake build
+    
+    - name: Setup Rust
+      uses: actions-rs/toolchain@v1
+      with:
+        toolchain: stable
+    
+    - name: Test Rust wrapper
+      run: |
+        cd runtime/rust
+        cargo test
+    
+  test-node:
+    runs-on: ubuntu-latest
+    needs: build
+    
+    steps:
+    - uses: actions/checkout@v3
+    - uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+    
+    - name: Setup Lean
+      uses: leanprover/lean-action@v1
+      with:
+        toolchain: stable
+    
+    - name: Build Lean library
+      run: lake build
+    
+    - name: Install Node dependencies
+      run: |
+        cd runtime/node
+        npm install
+    
+    - name: Test Node wrapper
+      run: |
+        cd runtime/node
+        npm test

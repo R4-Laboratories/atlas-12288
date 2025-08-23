@@ -1,0 +1,1 @@
+{"version":4,"references":{},"module":"UOR","directImports":[["UOR.Prime.Structure",false,false,false],["UOR.Atlas.Core",false,false,false],["UOR.FFI.CAPI",false,false,false]]}

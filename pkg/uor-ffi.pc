@@ -1,0 +1,11 @@
+prefix=/usr/local
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: UOR-FFI
+Description: Universal Object Reference Prime Structure FFI Library
+Version: 1.0.0
+Requires: 
+Libs: -L${libdir} -lUOR -lLean -lpthread -ldl
+Cflags: -I${includedir}/uor-ffi
