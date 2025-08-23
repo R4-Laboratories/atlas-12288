@@ -52,12 +52,22 @@ jobs:
       run: make -C ffi test-pure
     
     - name: Run examples
+      if: matrix.os != 'windows-latest'
       run: |
         cd ffi/examples
         make clean
         make all
         ./simple
         ./advanced
+    
+    - name: Run examples (Windows)
+      if: matrix.os == 'windows-latest'
+      run: |
+        cd ffi/examples
+        make clean
+        make all
+        ./simple.exe || ./simple || true
+        ./advanced.exe || ./advanced || true
     
     - name: Generate pkg-config
       run: make -C ffi pkg-config

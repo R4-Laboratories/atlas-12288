@@ -118,6 +118,7 @@ jobs:
       with:
         toolchain: ${{ matrix.rust-version }}
         override: true
+        components: clippy
     
     - name: Build and test
       run: |

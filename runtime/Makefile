@@ -3,7 +3,7 @@
 include ../common.mk
 
 # Subdirectories for each language runtime
-RUNTIME_DIRS := go rust node
+RUNTIME_DIRS := go rust node python
 
 .PHONY: all clean test install $(RUNTIME_DIRS)
 
@@ -36,6 +36,15 @@ node:
 		$(MAKE) -C node all; \
 	else \
 		echo "Error: npm not found. Install Node.js and npm." && exit 1; \
+	fi
+
+# Build Python wrapper
+python:
+	$(call print_header, "Building Python wrapper")
+	@if which python3 >/dev/null 2>&1; then \
+		$(MAKE) -C python all; \
+	else \
+		echo "Error: Python 3 not found. Install Python 3." && exit 1; \
 	fi
 
 # Run tests for all wrappers
@@ -76,4 +85,5 @@ help::
 	@echo "  go        - Build Go wrapper"
 	@echo "  rust      - Build Rust wrapper"
 	@echo "  node      - Build Node.js wrapper"
+	@echo "  python    - Build Python wrapper"
 	@echo "  test      - Run all runtime tests"

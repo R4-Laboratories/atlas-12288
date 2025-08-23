@@ -94,7 +94,7 @@ lint:
 	$(call print_success, "All FFI code properly formatted")
 
 # Test pure C implementation (no Lean dependencies)
-test-pure: c/test_pure_c.c
+test-pure: c/test_pure_c.c | $(BIN_DIR)
 	$(call print_header, "Testing pure C implementation")
 	$(Q)$(CC) $(CFLAGS) -o $(BIN_DIR)/test_pure_c $<
 	$(Q)$(BIN_DIR)/test_pure_c
