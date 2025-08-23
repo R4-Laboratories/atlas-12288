@@ -20,6 +20,9 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: ${{ matrix.os == 'windows-latest' && 'msys2 {0}' || 'bash' }}
     
     steps:
     - uses: actions/checkout@v3
@@ -43,15 +46,12 @@ jobs:
     
     - name: Test pure C implementation
       run: make -C ffi test-pure
-      shell: ${{ matrix.os == 'windows-latest' && 'msys2 {0}' || 'bash' }}
     
     - name: Lint C code
       run: make -C ffi lint || true
-      shell: ${{ matrix.os == 'windows-latest' && 'msys2 {0}' || 'bash' }}
     
     - name: Build examples
       run: make -C ffi/examples all
-      shell: ${{ matrix.os == 'windows-latest' && 'msys2 {0}' || 'bash' }}
 
   # Test Python bindings
   test-python:
