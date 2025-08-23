@@ -4,7 +4,7 @@ libdir=${exec_prefix}/lib
 includedir=${prefix}/include
 
 Name: UOR-FFI
-Description: UOR Prime Structure FFI
+Description: UOR Prime Structure FFI - Minimal C Implementation
 Version: 1.0.0
-Libs: -L${libdir} -lUOR
+Libs: -L${libdir}
 Cflags: -I${includedir}/uor-ffi

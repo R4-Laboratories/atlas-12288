@@ -43,13 +43,17 @@ For detailed mathematical context, see the formal Lean implementation in the `/l
 ├─ ffi/
 │  └─ c/
 │     ├─ uor_ffi.h                   # C header: stable ABI
+│     ├─ minimal_wrapper.c           # Minimal C implementation
 │     └─ uor_init.c                  # Lean runtime initialization
+├─ pkg/
+│  ├─ go/                            # Go bindings (basic)
+│  ├─ python/                        # Python bindings
+│  ├─ rust/                          # Rust bindings (basic)
+│  └─ node/                          # Node.js bindings
 ├─ runtime/
-│  ├─ go/uorffi/uorffi.go            # Go wrapper
-│  ├─ rust/src/lib.rs                # Rust FFI wrapper
-│  └─ node/
-│     ├─ package.json
-│     └─ index.ts                    # Node.js wrapper
+│  ├─ go/                            # Enhanced Go wrapper
+│  ├─ rust/                          # Enhanced Rust wrapper
+│  └─ node/                          # Enhanced Node.js wrapper
 └─ tests/
    └─ c/test_ffi.c                   # C smoke test
 ```
@@ -102,15 +106,16 @@ make clean
 ```bash
 # Build specific components
 make -C lean all        # Build Lean library and executable
-make -C runtime/go      # Build Go wrapper
-make -C runtime/rust    # Build Rust wrapper
-make -C runtime/node    # Build Node.js wrapper
+make -C ffi all         # Build FFI layer and tests
+make -C pkg all         # Build all language bindings (basic)
+make -C runtime all     # Build enhanced language wrappers
 make -C tests all       # Run all tests
 
 # Run specific tests
 make -C tests test-lean        # Lean verification only
 make -C tests test-c           # C tests only
-make -C tests test-runtime     # Runtime wrapper tests
+make -C tests test-pkg         # Package binding tests
+make -C tests test-runtime     # Enhanced wrapper tests
 make -C tests benchmark        # Performance benchmarks
 ```
 
@@ -210,43 +215,61 @@ cc -Iffi/c -L.lake/build/lib tests/c/test_ffi.c -o tests/c/test_ffi \
 - `lean_uor_truth_add(a, b)` → 0/1
   - Returns 1 if `a + b == 0` (additive conservation)
 
-## Language-Specific Usage
+## Language Bindings
 
-### Go
+The repository provides two tiers of language bindings:
+
+### Basic Bindings (`pkg/`)
+Minimal wrappers providing direct access to core functions:
+
+**Go** (`pkg/go/`)
 ```go
-import "path/to/runtime/go/uorffi"
-
-func main() {
-    fmt.Println("Pages:", uorffi.Pages())         // 48
-    fmt.Println("R96(255):", uorffi.R96(255))     // Returns class in [0,95]
-    code := uorffi.PhiEncode(3, 16)
-    fmt.Println("Page:", uorffi.PhiPage(code))    // 3
-    fmt.Println("Byte:", uorffi.PhiByte(code))    // 16
-}
+import uor "github.com/your-repo/pkg/go/src"
+fmt.Println("Pages:", uor.Pages())      // 48
+fmt.Println("R96(255):", uor.R96(255))  // Class [0,95]
 ```
 
-### Rust
+**Python** (`pkg/python/`)  
+```python
+import uor
+print(f"Pages: {uor.pages()}")         # 48
+print(f"R96(255): {uor.r96(255)}")     # Class [0,95]
+```
+
+**Rust** (`pkg/rust/`)
 ```rust
 use uor_ffi;
-
-fn main() {
-    println!("Pages: {}", uor_ffi::pages());       // 48
-    println!("R96(255): {}", uor_ffi::r96(255));   // Class in [0,95]
-    let code = uor_ffi::phi_encode(3, 16);
-    println!("Page: {}", uor_ffi::phi_page(code)); // 3
-    println!("Byte: {}", uor_ffi::phi_byte(code)); // 16
-}
+println!("Pages: {}", uor_ffi::pages()); // 48
 ```
 
-### Node.js
+**Node.js** (`pkg/node/`)
 ```javascript
-import * as uor from './runtime/node/index.js';
+const uor = require('uor-ffi');
+console.log('Pages:', uor.pages());     // 48
+```
 
-console.log('Pages:', uor.Pages());         // 48
-console.log('R96(255):', uor.R96(255));     // Class in [0,95]
-const code = uor.PhiEncode(3, 16);
-console.log('Page:', uor.PhiPage(code));    // 3
-console.log('Byte:', uor.PhiByte(code));    // 16
+### Enhanced Bindings (`runtime/`)
+Rich object-oriented APIs with comprehensive types:
+
+**Go** (`runtime/go/`)
+```go
+import "path/to/runtime/go/uorffi"
+coord := uorffi.NewPhiCoordinate(3, 16)
+fmt.Println("Encoded:", coord.Code())
+```
+
+**Rust** (`runtime/rust/`)
+```rust
+use uor_runtime::*;
+let coord = PhiCoordinate::new(3, 16)?;
+println!("Page: {}", coord.page());
+```
+
+**Node.js** (`runtime/node/`)
+```javascript
+const { PhiCoordinate } = require('./runtime/node');
+const coord = new PhiCoordinate(3, 16);
+console.log('Code:', coord.code);
 ```
 
 ## Mathematical Significance
@@ -262,16 +285,20 @@ The FFI exposes key invariants from the Prime Structure formalization:
 
 Run the verification suite:
 ```bash
-# Lean internal tests
-lake build uor-verify && .lake/build/bin/uor-verify
+# All tests
+make test
 
-# C tests
-./tests/c/test_ffi
+# Component-specific tests
+make -C lean test               # Lean verification
+make -C ffi test               # C FFI tests  
+make -C pkg test               # Basic bindings
+make -C runtime test           # Enhanced bindings
 
-# Language-specific tests (if runtime built)
-cd runtime/go && go test
-cd runtime/rust && cargo test
-cd runtime/node && npm test
+# Language-specific tests
+make -C pkg test-go            # Go basic bindings
+make -C pkg test-python        # Python bindings
+make -C runtime test-rust      # Rust enhanced bindings
+make -C runtime test-node      # Node.js enhanced bindings
 ```
 
 ## Contributing

@@ -2,8 +2,8 @@
 
 include ../common.mk
 
-# Package files
-PKGCONFIG_FILE := uor-ffi.pc
+# Package files - use the canonical pkg-config from ffi/
+PKGCONFIG_FILE := ../ffi/uor-ffi.pc
 
 # Language binding directories
 LANGUAGES := go python rust node
