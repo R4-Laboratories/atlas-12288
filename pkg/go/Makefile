@@ -8,7 +8,7 @@ test:
 	cd src && go test -v
 
 bench:
-	cd src && go test ../test -bench=. -benchmem
+	cd src && go test -bench=. -benchmem
 
 clean:
 	cd src && go clean -cache -testcache
@@ -18,12 +18,10 @@ install:
 
 fmt:
 	cd src && go fmt ./...
-	cd test && go fmt ./...
 
 vet:
 	cd src && go vet ./...
-	cd test && go vet ./...
 
 coverage:
-	cd src && go test ../test -coverprofile=coverage.out
+	cd src && go test -coverprofile=coverage.out
 	cd src && go tool cover -html=coverage.out -o coverage.html
