@@ -14,7 +14,7 @@ LEAN_LIB_DIR := $(LEAN_SYSROOT)/lib/lean
 UOR_LIB_DIR := $(LIB_DIR)/lean
 
 # Compiler flags
-CFLAGS += -I$(PROJECT_ROOT)/ffi/c -I$(LEAN_SYSROOT)/include
+CFLAGS += -Ic -I$(LEAN_SYSROOT)/include
 # Link against all required libraries
 # Note: Order matters for static libraries
 LDFLAGS += -Wl,-rpath,$(UOR_LIB_DIR) \
@@ -57,7 +57,7 @@ headers:
 # Build test executable - minimal version without Lean runtime dependencies
 $(FFI_TEST_BIN): $(FFI_TEST_SRC) | $(BIN_DIR)
 	@echo "Building FFI test suite..."
-	@$(CC) -I./ffi/c -o $@ $<
+	@$(CC) -Ic -o $@ $<
 	@echo "FFI test built: $@"
 
 # The minimal FFI test provides verification functionality
