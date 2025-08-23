@@ -35,19 +35,23 @@ jobs:
       run: |
         brew install gcc make clang-format
     
-    - name: Install dependencies (Windows)
+    - name: Setup MSYS2 (Windows)
       if: matrix.os == 'windows-latest'
-      run: |
-        choco install mingw make
+      uses: msys2/setup-msys2@v2
+      with:
+        install: gcc make
     
     - name: Test pure C implementation
       run: make -C ffi test-pure
+      shell: ${{ matrix.os == 'windows-latest' && 'msys2 {0}' || 'bash' }}
     
     - name: Lint C code
       run: make -C ffi lint || true
+      shell: ${{ matrix.os == 'windows-latest' && 'msys2 {0}' || 'bash' }}
     
     - name: Build examples
       run: make -C ffi/examples all
+      shell: ${{ matrix.os == 'windows-latest' && 'msys2 {0}' || 'bash' }}
 
   # Test Python bindings
   test-python:

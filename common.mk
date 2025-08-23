@@ -40,14 +40,8 @@ PKGCONFIGDIR ?= $(LIBDIR)/pkgconfig
 
 # Tools
 LAKE ?= lake
-# Cross-platform compiler detection
-ifeq ($(OS),Windows_NT)
-	CC ?= gcc
-	CXX ?= g++
-else
-	CC ?= cc
-	CXX ?= c++
-endif
+CC ?= cc
+CXX ?= c++
 GO ?= go
 CARGO ?= cargo
 NPM ?= npm
