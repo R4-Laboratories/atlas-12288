@@ -2,24 +2,22 @@ use std::env;
 use std::path::PathBuf;
 
 fn main() {
-    // Tell cargo to look for shared libraries in the Lean build directory
-    let project_root = env::var("CARGO_MANIFEST_DIR")
-        .map(PathBuf::from)
-        .unwrap()
+    let manifest_dir = env::var("CARGO_MANIFEST_DIR").unwrap();
+    let project_root = PathBuf::from(&manifest_dir)
         .parent()
         .unwrap()
         .parent()
         .unwrap()
         .to_path_buf();
     
-    let lib_path = project_root.join(".lake/build/lib");
+    // Build the minimal wrapper for runtime use
+    let ffi_dir = project_root.join("ffi/c");
+    let minimal_wrapper = ffi_dir.join("minimal_wrapper.c");
     
-    println!("cargo:rustc-link-search=native={}", lib_path.display());
-    println!("cargo:rustc-link-lib=static=UOR");
-    println!("cargo:rustc-link-lib=dylib=Lean");
-    println!("cargo:rustc-link-lib=dylib=pthread");
-    println!("cargo:rustc-link-lib=dylib=dl");
+    cc::Build::new()
+        .file(&minimal_wrapper)
+        .include(&ffi_dir)
+        .compile("uor_minimal");
     
-    // Re-run if the library changes
-    println!("cargo:rerun-if-changed={}/libUOR.a", lib_path.display());
+    println!("cargo:rerun-if-changed={}", minimal_wrapper.display());
 }

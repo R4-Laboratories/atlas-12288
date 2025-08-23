@@ -1,8 +1,8 @@
 {"synthetic": false,
- "outputs": "5888392657816409756",
+ "outputs": "5028804557062045759",
  "log":
  [{"message":
-   ".> /home/codespace/.elan/toolchains/leanprover--lean4---v4.22.0/bin/clang -o /workspaces/atlas-12288/.lake/build/bin/uor-verify /workspaces/atlas-12288/.lake/build/ir/UOR/Verify/CLI.c.o.export /workspaces/atlas-12288/.lake/build/ir/UOR/Prime/Structure.c.o.export /workspaces/atlas-12288/.lake/build/ir/UOR/Atlas/Core.c.o.export /workspaces/atlas-12288/.lake/build/ir/UOR/FFI/CAPI.c.o.export -L /home/codespace/.elan/toolchains/leanprover--lean4---v4.22.0/lib/lean --sysroot /home/codespace/.elan/toolchains/leanprover--lean4---v4.22.0 -L /home/codespace/.elan/toolchains/leanprover--lean4---v4.22.0/lib -L /home/codespace/.elan/toolchains/leanprover--lean4---v4.22.0/lib/glibc -lc -lc_nonshared -Wl,--as-needed -l:ld.so -Wl,--no-as-needed -lpthread_nonshared -Wl,--as-needed -Wl,-Bstatic -lgmp -lunwind -luv -Wl,-Bdynamic -Wl,--no-as-needed -fuse-ld=lld -Wl,--start-group -lleancpp -lLean -Wl,--end-group -lStd -Wl,--start-group -lInit -lleanrt -Wl,--end-group -Wl,-Bstatic -lc++ -lc++abi -Wl,-Bdynamic -lLake -Wl,--as-needed -lgmp -luv -lpthread -ldl -lrt -Wl,--no-as-needed -lm -ldl -pthread",
+   ".> /home/codespace/.elan/toolchains/leanprover--lean4---v4.22.0/bin/clang -o /workspaces/atlas-12288/.lake/build/bin/uor-verify /workspaces/atlas-12288/.lake/build/ir/UOR/Verify/CLI.c.o.export /workspaces/atlas-12288/.lake/build/ir/UOR/Prime/Structure.c.o.export /workspaces/atlas-12288/.lake/build/ir/UOR/Atlas/Core.c.o.export /workspaces/atlas-12288/.lake/build/ir/UOR/FFI/CAPI.c.o.export -L.lake/build/lib -Wl,-rpath,.lake/build/lib -L /home/codespace/.elan/toolchains/leanprover--lean4---v4.22.0/lib/lean --sysroot /home/codespace/.elan/toolchains/leanprover--lean4---v4.22.0 -L /home/codespace/.elan/toolchains/leanprover--lean4---v4.22.0/lib -L /home/codespace/.elan/toolchains/leanprover--lean4---v4.22.0/lib/glibc -lc -lc_nonshared -Wl,--as-needed -l:ld.so -Wl,--no-as-needed -lpthread_nonshared -Wl,--as-needed -Wl,-Bstatic -lgmp -lunwind -luv -Wl,-Bdynamic -Wl,--no-as-needed -fuse-ld=lld -Wl,--start-group -lleancpp -lLean -Wl,--end-group -lStd -Wl,--start-group -lInit -lleanrt -Wl,--end-group -Wl,-Bstatic -lc++ -lc++abi -Wl,-Bdynamic -lLake -Wl,--as-needed -lgmp -luv -lpthread -ldl -lrt -Wl,--no-as-needed -lm -ldl -pthread",
    "level": "trace"}],
  "inputs":
  [["linkObjs",
@@ -17,6 +17,7 @@
   ["linkLibs", "1723"],
   ["Lean 4.22.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05",
    "8739116525927611134"],
-  ["traceArgs: #[]", "1723"],
+  ["traceArgs: #[-L.lake/build/lib, -Wl,-rpath,.lake/build/lib]",
+   "1444913373233235159"],
   ["x86_64-unknown-linux-gnu", "6026072021563112488"]],
- "depHash": "3862395798110606906"}
+ "depHash": "10539520980555686197"}

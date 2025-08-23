@@ -4,43 +4,43 @@ include ../../common.mk
 
 # Node-specific variables
 NPM_FLAGS := --silent
-TSC := npx tsc
 
-.PHONY: all clean test build install-deps lint
+.PHONY: all clean test build install-deps rebuild
 
-all: install-deps build
+all: install-deps build test
 	$(call print_success, "Node wrapper ready")
 
-# Install Node dependencies
+# Install Node dependencies and build native addon
 install-deps:
 	$(call print_header, "Installing Node dependencies")
-	$(call check_tool, $(NPM))
-	$(Q)$(NPM) install $(NPM_FLAGS)
+	@which npm >/dev/null 2>&1 || (echo "Error: npm not found. Install Node.js and npm." && exit 1)
+	@which node >/dev/null 2>&1 || (echo "Error: node not found. Install Node.js and npm." && exit 1)
+	$(Q)npm install $(NPM_FLAGS)
 	$(call print_success, "Node dependencies installed")
 
-# Build TypeScript to JavaScript
+# Build native addon
 build: install-deps
-	$(call print_header, "Building Node wrapper")
-	$(Q)$(TSC)
-	$(call print_success, "TypeScript compiled")
+	$(call print_header, "Building Node native addon")
+	$(Q)npm run rebuild $(NPM_FLAGS)
+	$(call print_success, "Native addon built")
+
+# Rebuild native addon
+rebuild:
+	$(call print_header, "Rebuilding Node native addon")
+	$(Q)npm run rebuild $(NPM_FLAGS)
+	$(call print_success, "Native addon rebuilt")
 
 # Run Node tests
 test: build
 	$(call print_header, "Testing Node wrapper")
-	$(Q)$(NPM) test $(NPM_FLAGS)
+	$(Q)npm test $(NPM_FLAGS)
 	$(call print_success, "Node tests passed")
-
-# Lint TypeScript code
-lint:
-	$(call print_header, "Linting TypeScript")
-	$(Q)npx tslint -c tslint.json 'index.ts' 2>/dev/null || true
-	$(call print_success, "Linting complete")
 
 # Clean Node artifacts
 clean:
 	$(call print_header, "Cleaning Node artifacts")
+	$(Q)npm run clean 2>/dev/null || true
 	$(Q)$(RM) -rf node_modules/
-	$(Q)$(RM) -rf dist/
 	$(Q)$(RM) package-lock.json
 	$(call print_success, "Node artifacts cleaned")
 

@@ -21,7 +21,7 @@ The Prime Structure is built on several key mathematical principles:
 - **Conservation Laws**: Triple-cycle invariant with sum 687.110133...
 - **Holographic Duality**: Bulk↔boundary correspondence via master isomorphism Φ
 
-For detailed mathematical context, see the `/context` directory documentation.
+For detailed mathematical context, see the formal Lean implementation in the `/lean/` directory.
 
 ## Repository Structure
 
@@ -50,13 +50,8 @@ For detailed mathematical context, see the `/context` directory documentation.
 │  └─ node/
 │     ├─ package.json
 │     └─ index.ts                    # Node.js wrapper
-├─ tests/
-│  └─ c/test_ffi.c                   # C smoke test
-└─ context/                          # Mathematical documentation
-   ├─ prime-structure.md
-   ├─ prime-structure-2.md
-   ├─ prime-structure-and-atlas.lean
-   └─ ...
+└─ tests/
+   └─ c/test_ffi.c                   # C smoke test
 ```
 
 ## Building
@@ -101,7 +96,7 @@ make clean
 - `make clean` - Remove all build artifacts
 - `make install` - Install libraries and headers
 - `make format` - Format source code (if formatters available)
-- `make docs` - Build documentation
+- `make docs` - Build comprehensive documentation
 
 #### Subdirectory Targets
 ```bash
@@ -127,6 +122,41 @@ make VERBOSE=1                 # Verbose output
 make PREFIX=/opt/uor install   # Custom install prefix
 make NO_COLOR=1                # Disable colored output
 ```
+
+## Documentation
+
+The project includes comprehensive documentation that can be built using the make system:
+
+```bash
+# Build all documentation
+make docs
+
+# Build specific documentation types
+make -C docs html      # HTML documentation with navigation
+make -C docs api       # API reference from Lean sources  
+make -C docs capi      # C API documentation from headers
+make -C docs langdocs  # Language wrapper documentation
+make -C docs markdown  # Collect and process markdown files
+make -C docs pdf       # PDF documentation (requires pandoc)
+
+# Serve documentation locally
+make -C docs serve     # Starts HTTP server at localhost:8000
+```
+
+### Documentation Structure
+
+After building, documentation is available in `docs/build/`:
+
+- `html/index.html` - Main documentation site with navigation
+- `api/` - Lean API documentation and module reference
+- `capi/` - C API function signatures and constants
+- `lang/` - Go, Rust, and Node.js wrapper documentation
+- `markdown/` - Processed documentation files
+
+The HTML documentation provides a comprehensive view of:
+- **Getting Started**: README, API reference, C API reference  
+- **Language Bindings**: Go, Rust, Node.js wrapper documentation
+- **Additional Resources**: Documentation index and Lean language links
 
 ### Manual Build Steps (without Make)
 
@@ -255,11 +285,11 @@ Contributions should maintain the mathematical integrity of the Prime Structure 
 
 ## License
 
-This implementation follows the specifications provided in the context documentation. See individual files for specific licensing information.
+This implementation provides formal verification of the mathematical framework through Lean 4. See individual files for specific licensing information.
 
 ## References
 
-- Prime Structure Formalization (context/prime-structure.md)
-- Holographic Resonance Framework (context/holographic-resonance-framework.md)
-- Lean 4 Formalization (context/prime-structure-and-atlas.lean)
-- FFI Specification (context/ffi.md)
+- Lean 4 Implementation (lean/UOR/)
+- Prime Structure Module (lean/UOR/Prime/Structure.lean)
+- Atlas Core Module (lean/UOR/Atlas/Core.lean)
+- FFI C API (lean/UOR/FFI/CAPI.lean)

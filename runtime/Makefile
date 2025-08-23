@@ -13,36 +13,40 @@ all: $(RUNTIME_DIRS)
 # Build Go wrapper
 go:
 	$(call print_header, "Building Go wrapper")
-	@if which $(GO) >/dev/null 2>&1; then \
+	@if which go >/dev/null 2>&1; then \
 		$(MAKE) -C go all; \
 	else \
-		$(call print_warning, "Go not found, skipping Go wrapper"); \
+		echo "Error: Go not found. Install Go toolchain." && exit 1; \
 	fi
 
 # Build Rust wrapper
 rust:
 	$(call print_header, "Building Rust wrapper")
-	@if which $(CARGO) >/dev/null 2>&1; then \
+	@if [ -f "$$HOME/.cargo/env" ]; then . "$$HOME/.cargo/env"; fi; \
+	if which cargo >/dev/null 2>&1; then \
 		$(MAKE) -C rust all; \
 	else \
-		$(call print_warning, "Cargo not found, skipping Rust wrapper"); \
+		echo "Error: Cargo not found. Install Rust toolchain." && exit 1; \
 	fi
 
 # Build Node.js wrapper
 node:
 	$(call print_header, "Building Node.js wrapper")
-	@if which $(NPM) >/dev/null 2>&1; then \
+	@if which npm >/dev/null 2>&1; then \
 		$(MAKE) -C node all; \
 	else \
-		$(call print_warning, "npm not found, skipping Node wrapper"); \
+		echo "Error: npm not found. Install Node.js and npm." && exit 1; \
 	fi
 
 # Run tests for all wrappers
 test:
 	$(call print_header, "Testing runtime wrappers")
 	@for dir in $(RUNTIME_DIRS); do \
-		if [ -f $$dir/Makefile ] && which $$(echo $$dir | sed 's/node/npm/;s/rust/cargo/;s/go/go/') >/dev/null 2>&1; then \
+		if [ -f $$dir/Makefile ]; then \
 			echo "  Testing $$dir wrapper..."; \
+			if [ "$$dir" = "rust" ] && [ -f "$$HOME/.cargo/env" ]; then \
+				. "$$HOME/.cargo/env"; \
+			fi; \
 			$(MAKE) -C $$dir test || exit 1; \
 		fi; \
 	done

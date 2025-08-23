@@ -21,7 +21,7 @@ build: $(TEST_PROG)
 
 $(TEST_PROG): $(TEST_SOURCES)
 	$(call print_header, "Compiling C test")
-	$(Q)$(CC) $(TEST_CFLAGS) $(TEST_SOURCES) -o $(TEST_PROG) $(TEST_LDFLAGS) $(TEST_LIBS)
+	@$(CC) -I$(PROJECT_ROOT)/ffi/c -o $(TEST_PROG) $(TEST_SOURCES)
 
 # Run C tests
 test: build
