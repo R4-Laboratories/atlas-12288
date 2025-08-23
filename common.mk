@@ -79,19 +79,19 @@ endif
 
 # Utility functions
 define print_header
-	$(ECHO) "$(BLUE)==> $(1)$(NC)"
+	@echo "$(BLUE)==> $(1)$(NC)"
 endef
 
 define print_success
-	$(ECHO) "$(GREEN)✓ $(1)$(NC)"
+	@echo "$(GREEN)✓ $(1)$(NC)"
 endef
 
 define print_error
-	$(ECHO) "$(RED)✗ $(1)$(NC)"
+	@echo "$(RED)✗ $(1)$(NC)"
 endef
 
 define print_warning
-	$(ECHO) "$(YELLOW)⚠ $(1)$(NC)"
+	@echo "$(YELLOW)⚠ $(1)$(NC)"
 endef
 
 # Check for required tools

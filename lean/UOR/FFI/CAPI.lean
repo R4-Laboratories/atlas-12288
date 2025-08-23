@@ -1,30 +1,56 @@
 import UOR.Prime.Structure
 import UOR.Atlas.Core
 
+/-!
+# FFI C API Module
+
+Provides Foreign Function Interface exports for interoperability with C, Go, Rust,
+Node.js, and other languages. All functions are exported with stable C ABI.
+
+## Exported Functions
+- Constants: Pages, Bytes, R96, ABI version
+- R96 classifier: Byte → resonance class mapping
+- Φ encoding: Page/byte coordinate packing
+- Truth/conservation: Budget semantics where truth ≡ zero deficit
+
+## ABI Stability
+The ABI version (currently 1) ensures compatibility. Breaking changes increment
+the version number.
+-/
+
 namespace UOR.FFI
 
 open UOR.Prime
 open UOR.Atlas
 
-/-- ABI version to help gate breaking changes. -/
+/-- ABI version for compatibility tracking.
+    Increment on breaking changes to function signatures or semantics. -/
 def abiVersion : UInt32 := 1
 
-/-- Pack (page, byte) as a 32-bit code: (page << 8) | byte. -/
+/-- Pack (page, byte) coordinates into a 32-bit code.
+    Encoding: (page << 8) | byte
+    This provides efficient coordinate representation for boundary indices. -/
 @[inline] def phiEncode (page : UInt8) (byte : UInt8) : UInt32 :=
   UInt32.ofNat ((page.toNat <<< 8) + byte.toNat)
 
-/-- Extract page from a 32-bit code, reduced mod 48 for safety. -/
+/-- Extract page coordinate from encoded value.
+    Applies modulo 48 to ensure valid page index. -/
 @[inline] def phiPage (code : UInt32) : UInt8 :=
   UInt8.ofNat ((code.toNat >>> 8) % Pages)
 
-/-- Extract byte from a 32-bit code (lowest 8 bits). -/
+/-- Extract byte coordinate from encoded value.
+    Returns the lowest 8 bits. -/
 @[inline] def phiByte (code : UInt32) : UInt8 :=
   UInt8.ofNat (code.toNat % Bytes)
 
-/-- Truth ≙ conservation: true iff budget is 0. -/
+/-- Truth equivalence with conservation.
+    In the Prime Structure, truth is defined as zero budget (no deficit).
+    This implements the fundamental principle: truth ≙ conservation. -/
 @[inline] def truth (β : UInt32) : Bool := β == 0
 
-/-- Truth addition law: Truth(a + b) ↔ (Truth a ∧ Truth b) — exposed as a predicate. -/
+/-- Truth addition law for budget composition.
+    Truth(a + b) ↔ (Truth a ∧ Truth b)
+    This captures the additive nature of conservation in the budget semantics. -/
 @[inline] def truthAdd (a b : UInt32) : Bool := (a + b == 0)
 
 /-! ### EXPORTS (C ABI)

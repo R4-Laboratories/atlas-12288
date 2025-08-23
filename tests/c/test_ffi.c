@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <assert.h>
-#include "ffi/c/uor_ffi.h"
+#include "uor_ffi.h"
 
 int main(void) {
   lean_initialize_uor(0);

@@ -13,3 +13,7 @@ lean_lib UOR where
 lean_exe «uor-verify» where
   root := `UOR.Verify.CLI
   srcDir := "lean"
+
+lean_exe «uor-test» where
+  root := `UOR.Test.Main
+  srcDir := "lean"

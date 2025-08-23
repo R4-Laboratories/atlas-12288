@@ -1,0 +1,33 @@
+{"synthetic": false,
+ "outputs":
+ {"o": ["944245691975609379"],
+  "i": "5211878837482351723",
+  "c": "18272030238333084303"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/workspaces/atlas-12288/.lake/build/lib/lean /home/codespace/.elan/toolchains/leanprover--lean4---v4.22.0/bin/lean /workspaces/atlas-12288/lean/UOR/Test/FFITest.lean -o /workspaces/atlas-12288/.lake/build/lib/lean/UOR/Test/FFITest.olean -i /workspaces/atlas-12288/.lake/build/lib/lean/UOR/Test/FFITest.ilean -c /workspaces/atlas-12288/.lake/build/ir/UOR/Test/FFITest.c --setup /workspaces/atlas-12288/.lake/build/ir/UOR/Test/FFITest.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["UOR.Test.FFITest:deps",
+   [["deps",
+     [["«uor-ffi»/UOR:extraDep", [["@«uor-ffi»:extraDep", "1723"]]],
+      ["import oleans",
+       [["UOR.Test.TestFramework:olean",
+         [["UOR.Test.TestFramework:deps", "18192409389268945621"],
+          ["/workspaces/atlas-12288/.lake/build/lib/lean/UOR/Test/TestFramework.olean",
+           "133085386865560451"]]],
+        ["UOR.FFI.CAPI:olean",
+         [["UOR.FFI.CAPI:deps", "1732325655815067741"],
+          ["/workspaces/atlas-12288/.lake/build/lib/lean/UOR/FFI/CAPI.olean",
+           "2397520696270378900"]]]]]]],
+    ["libs",
+     [["import dynlibs", "1723"],
+      ["package external libraries", "1723"],
+      ["module dynlibs", "1723"],
+      ["module plugins", "1723"]]]]],
+  ["Lean 4.22.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05",
+   "8739116525927611134"],
+  ["/workspaces/atlas-12288/lean/UOR/Test/FFITest.lean", "9742652634647588219"],
+  ["options", "1723"],
+  ["Module.leanArgs: #[]", "1723"]],
+ "depHash": "1242785694538314016"}

@@ -65,9 +65,70 @@ For detailed mathematical context, see the `/context` directory documentation.
 
 - Lean 4 (stable release)
 - C compiler (gcc/clang)
+- GNU Make
 - Optional: Go, Rust, Node.js for language-specific wrappers
 
-### Build Steps
+### Quick Start with Make
+
+The project includes a hierarchical Makefile system for easy building:
+
+```bash
+# Build everything (Lean library, FFI, and runtime wrappers)
+make all
+
+# Run all tests
+make test
+
+# Quick verification check
+make check
+
+# Install to system (requires sudo for default prefix)
+sudo make install
+
+# Clean all build artifacts
+make clean
+```
+
+### Make Targets
+
+#### Main Targets
+- `make all` - Build everything (lean, ffi, runtime)
+- `make lean` - Build Lean library only
+- `make ffi` - Build FFI components
+- `make runtime` - Build all language wrappers
+- `make test` - Run all tests
+- `make check` - Quick verification test
+- `make clean` - Remove all build artifacts
+- `make install` - Install libraries and headers
+- `make format` - Format source code (if formatters available)
+- `make docs` - Build documentation
+
+#### Subdirectory Targets
+```bash
+# Build specific components
+make -C lean all        # Build Lean library and executable
+make -C runtime/go      # Build Go wrapper
+make -C runtime/rust    # Build Rust wrapper
+make -C runtime/node    # Build Node.js wrapper
+make -C tests all       # Run all tests
+
+# Run specific tests
+make -C tests test-lean        # Lean verification only
+make -C tests test-c           # C tests only
+make -C tests test-runtime     # Runtime wrapper tests
+make -C tests benchmark        # Performance benchmarks
+```
+
+#### Configuration Variables
+```bash
+# Build with custom settings
+make BUILD_TYPE=debug          # Debug build
+make VERBOSE=1                 # Verbose output
+make PREFIX=/opt/uor install   # Custom install prefix
+make NO_COLOR=1                # Disable colored output
+```
+
+### Manual Build Steps (without Make)
 
 1. **Build Lean library and CLI**:
 ```bash
@@ -82,7 +143,7 @@ Artifacts will be generated under `.lake/build/lib/` (libUOR.{a,so,dylib})
 echo $?  # Should output 0 for success
 ```
 
-3. **Build C smoke test** (optional):
+3. **Build C smoke test**:
 ```bash
 cc -Iffi/c -L.lake/build/lib tests/c/test_ffi.c -o tests/c/test_ffi \
    -lUOR -lLean -lpthread -ldl
