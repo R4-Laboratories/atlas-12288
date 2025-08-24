@@ -14,10 +14,7 @@ Complete API reference for all UOR Prime Structure language bindings.
 - [**Node.js API**](node-api.md) - Basic Node.js interface
 
 ### Enhanced Bindings (runtime/)
-- [**Go Runtime**](go-runtime.md) - Enhanced Go API with rich types
-- [**Python Runtime**](python-runtime.md) - Enhanced Python API with OOP
-- [**Rust Runtime**](rust-runtime.md) - Enhanced Rust API with safety
-- [**Node.js Runtime**](node-runtime.md) - Enhanced Node.js API with classes
+Enhanced runtime APIs are documented in the respective language sections above.
 
 ## Common Functions
 

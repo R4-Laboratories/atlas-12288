@@ -68,10 +68,10 @@ The repository provides three layers of abstraction:
 ## Documentation Sections
 
 - [**API Reference**](api/) - Complete API documentation for all bindings
-- [**Implementation Guide**](guides/implementation.md) - Technical implementation details
-- [**Mathematical Background**](guides/mathematics.md) - Theoretical foundations
-- [**Language Bindings**](guides/bindings.md) - Using the various language interfaces
-- [**Build System**](guides/build.md) - Understanding the Makefile hierarchy
+- [**Architecture Guide**](guides/architecture) - Technical implementation details and system design
+- [**Mathematical Background**](guides/mathematics) - Theoretical foundations and formal verification
+- [**Getting Started**](guides/getting-started) - Quick start guide and first examples
+- [**Build System**](guides/build-system) - Understanding the Makefile hierarchy
 
 ## Repository Structure
 
