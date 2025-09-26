@@ -3,7 +3,8 @@
 include ../common.mk
 
 # Lean-specific variables
-LEAN_LIB := $(LIB_DIR)/libUOR.a
+LEAN_LIB_SO := $(LIB_DIR)/libUOR.so
+LEAN_LIB_A := $(LIB_DIR)/libUOR.a
 LEAN_BIN := $(BIN_DIR)/uor-verify
 LEAN_SOURCES := $(wildcard *.lean UOR/*.lean UOR/*/*.lean)
 
@@ -12,12 +13,22 @@ LEAN_SOURCES := $(wildcard *.lean UOR/*.lean UOR/*/*.lean)
 all: lib exe
 	$(call print_success, "Lean build complete")
 
-# Build the library
-lib:
-	$(call print_header, "Building Lean library")
+# Build the library (both shared and static)
+lib: lib-shared lib-static
+	$(call print_success, "Both library types built")
+
+# Build shared library
+lib-shared:
+	$(call print_header, "Building Lean shared library")
 	$(call check_tool, $(LAKE))
 	$(Q)cd $(PROJECT_ROOT) && $(LAKE) build UOR $(LEAN_OPTS)
-	$(call print_success, "Library built: $(LEAN_LIB)")
+	$(call print_success, "Shared library built: $(LEAN_LIB_SO)")
+
+# Build static library
+lib-static: lib-shared
+	$(call print_header, "Building Lean static library")
+	$(Q)cd $(PROJECT_ROOT) && $(LAKE) build UOR:static $(LEAN_OPTS)
+	$(call print_success, "Static library built: $(LEAN_LIB_A)")
 
 # Build the executable
 exe: lib
@@ -60,13 +71,15 @@ install: all
 	$(call print_header, "Installing Lean components")
 	$(Q)$(MKDIR) $(DESTDIR)$(LIBDIR)
 	$(Q)$(MKDIR) $(DESTDIR)$(BINDIR)
-	$(Q)$(INSTALL) -m 644 $(LEAN_LIB) $(DESTDIR)$(LIBDIR)/
+	$(Q)$(INSTALL) -m 644 $(LEAN_LIB_SO) $(DESTDIR)$(LIBDIR)/
+	$(Q)$(INSTALL) -m 644 $(LEAN_LIB_A) $(DESTDIR)$(LIBDIR)/
 	$(Q)$(INSTALL) -m 755 $(LEAN_BIN) $(DESTDIR)$(BINDIR)/
 	$(call print_success, "Lean components installed")
 
 # Uninstall Lean components
 uninstall:
 	$(call print_header, "Uninstalling Lean components")
+	$(Q)$(RM) $(DESTDIR)$(LIBDIR)/libUOR.so
 	$(Q)$(RM) $(DESTDIR)$(LIBDIR)/libUOR.a
 	$(Q)$(RM) $(DESTDIR)$(BINDIR)/uor-verify
 	$(call print_success, "Lean components uninstalled")
@@ -74,6 +87,8 @@ uninstall:
 # Show Lean-specific help
 help::
 	@echo "Lean targets:"
-	@echo "  lib       - Build Lean library"
-	@echo "  exe       - Build verification executable"
-	@echo "  test      - Run Lean tests"
+	@echo "  lib         - Build both shared and static libraries"
+	@echo "  lib-shared  - Build shared library (.so)"
+	@echo "  lib-static  - Build static library (.a)"
+	@echo "  exe         - Build verification executable"
+	@echo "  test        - Run Lean tests"

@@ -6,10 +6,13 @@
  */
 
 #include <stdint.h>
+
 #include <stdio.h>
+
+#include "minimal_wrapper.c"
+
 #include <assert.h>
 #include <string.h>
-#include "minimal_wrapper.c"
 
 /* ANSI color codes for test output */
 #define GREEN "\033[0;32m"
@@ -18,7 +21,7 @@
 #define RESET "\033[0m"
 
 /* Test result tracking */
-static int tests_run = 0;
+static int tests_run    = 0;
 static int tests_passed = 0;
 static int tests_failed = 0;
 
@@ -83,16 +86,17 @@ int test_r96_specific_values(void) {
   TEST_ASSERT(lean_uor_r96_classify_minimal(0) == 0, "R96(0) should be 0");
   TEST_ASSERT(lean_uor_r96_classify_minimal(95) == 95, "R96(95) should be 95");
   TEST_ASSERT(lean_uor_r96_classify_minimal(96) == 0, "R96(96) should be 0");
-  TEST_ASSERT(lean_uor_r96_classify_minimal(255) == 63, "R96(255) should be 63");
+  TEST_ASSERT(lean_uor_r96_classify_minimal(255) == 63,
+              "R96(255) should be 63");
 }
 
 int test_phi_encode_decode(void) {
   /* Test encoding and decoding round-trip */
   for (uint8_t page = 0; page < 48; page++) {
     for (uint8_t byte = 0; byte < 256; byte += 17) { /* Sample testing */
-      uint32_t code = lean_uor_phi_encode_minimal(page, byte);
-      uint8_t decoded_page = lean_uor_phi_page_minimal(code);
-      uint8_t decoded_byte = lean_uor_phi_byte_minimal(code);
+      uint32_t code         = lean_uor_phi_encode_minimal(page, byte);
+      uint8_t  decoded_page = lean_uor_phi_page_minimal(code);
+      uint8_t  decoded_byte = lean_uor_phi_byte_minimal(code);
 
       if (decoded_page != page || decoded_byte != byte) {
         char msg[100];
@@ -106,7 +110,7 @@ int test_phi_encode_decode(void) {
 
 int test_phi_encode_format(void) {
   /* Test encoding format: (page << 8) | byte */
-  uint32_t code = lean_uor_phi_encode_minimal(3, 16);
+  uint32_t code     = lean_uor_phi_encode_minimal(3, 16);
   uint32_t expected = (3 << 8) | 16;
   TEST_ASSERT(code == expected, "Encoding should be (page << 8) | byte");
 }
@@ -115,21 +119,26 @@ int test_truth_conservation(void) {
   /* Test truth conservation functions */
   TEST_ASSERT(lean_uor_truth_zero_minimal(0) == 1, "Truth(0) should be true");
   TEST_ASSERT(lean_uor_truth_zero_minimal(1) == 0, "Truth(1) should be false");
-  TEST_ASSERT(lean_uor_truth_zero_minimal(100) == 0, "Truth(100) should be false");
-  
-  TEST_ASSERT(lean_uor_truth_add_minimal(0, 0) == 1, "Truth(0+0) should be true");
-  TEST_ASSERT(lean_uor_truth_add_minimal(1, 0) == 0, "Truth(1+0) should be false");
-  TEST_ASSERT(lean_uor_truth_add_minimal(5, 10) == 0, "Truth(5+10) should be false");
-  
+  TEST_ASSERT(lean_uor_truth_zero_minimal(100) == 0,
+              "Truth(100) should be false");
+
+  TEST_ASSERT(lean_uor_truth_add_minimal(0, 0) == 1,
+              "Truth(0+0) should be true");
+  TEST_ASSERT(lean_uor_truth_add_minimal(1, 0) == 0,
+              "Truth(1+0) should be false");
+  TEST_ASSERT(lean_uor_truth_add_minimal(5, 10) == 0,
+              "Truth(5+10) should be false");
+
   /* Test overflow */
-  TEST_ASSERT(lean_uor_truth_add_minimal(0xFFFFFFFF, 1) == 1, "Truth(MAX+1) should be true (overflow)");
+  TEST_ASSERT(lean_uor_truth_add_minimal(0xFFFFFFFF, 1) == 1,
+              "Truth(MAX+1) should be true (overflow)");
 }
 
 void print_summary(void) {
   printf(YELLOW "═══════════════════════════════════════" RESET "\n");
   printf("Tests run: %d\n", tests_run);
   printf(GREEN "Tests passed: %d" RESET "\n", tests_passed);
-  
+
   if (tests_failed > 0) {
     printf(RED "Tests failed: %d" RESET "\n", tests_failed);
     printf("\n" RED "✗ SOME TESTS FAILED" RESET "\n");

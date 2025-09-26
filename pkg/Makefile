@@ -4,6 +4,7 @@ include ../common.mk
 
 # Package files - use the canonical pkg-config from ffi/
 PKGCONFIG_FILE := ../ffi/uor-ffi.pc
+PKGCONFIG_NAME := uor-ffi.pc
 
 # Language binding directories
 LANGUAGES := go python rust node
@@ -111,14 +112,14 @@ install: $(PKGCONFIG_FILE)
 	        -e "s|^libdir=.*|libdir=$(LIBDIR)|" \
 	        -e "s|^includedir=.*|includedir=$(INCLUDEDIR)|" \
 	        $(PKGCONFIG_FILE) > $(PKGCONFIG_FILE).tmp
-	$(Q)$(INSTALL) -m 644 $(PKGCONFIG_FILE).tmp $(DESTDIR)$(PKGCONFIGDIR)/$(PKGCONFIG_FILE)
+	$(Q)$(INSTALL) -m 644 $(PKGCONFIG_FILE).tmp $(DESTDIR)$(PKGCONFIGDIR)/$(PKGCONFIG_NAME)
 	$(Q)$(RM) $(PKGCONFIG_FILE).tmp
 	$(call print_success, "pkg-config file installed")
 
 # Uninstall pkg-config file
 uninstall:
 	$(call print_header, "Uninstalling pkg-config file")
-	$(Q)$(RM) $(DESTDIR)$(PKGCONFIGDIR)/$(PKGCONFIG_FILE)
+	$(Q)$(RM) $(DESTDIR)$(PKGCONFIGDIR)/$(PKGCONFIG_NAME)
 	$(call print_success, "pkg-config file uninstalled")
 
 # Verify pkg-config setup

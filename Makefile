@@ -90,7 +90,7 @@ format:
 # Build documentation
 docs:
 	$(call print_header, "Building documentation")
-	$(Q)$(MAKE) -C docs all
+	$(Q)$(MAKE) -C docs-src clean build
 
 # Show help
 help::

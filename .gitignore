@@ -177,3 +177,5 @@ gen/
 **/dist/
 **/target/
 **/.lake/.lake/
+test_static.c
+test_simple_ffi

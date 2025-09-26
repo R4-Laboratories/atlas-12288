@@ -14,62 +14,62 @@ import (
 var initOnce sync.Once
 
 // Initialize the UOR runtime (no-op for minimal wrapper)
-func Init() { 
-	initOnce.Do(func() { 
-		C.lean_initialize_uor_minimal(0) 
-	}) 
+func Init() {
+	initOnce.Do(func() {
+		C.lean_initialize_uor_minimal(0)
+	})
 }
 
 // Constants from the UOR Prime Structure
 const (
-	Pages = 48
-	Bytes = 256
-	RClasses = 96
-	TotalElements = Pages * Bytes  // 12,288
+	Pages         = 48
+	Bytes         = 256
+	RClasses      = 96
+	TotalElements = Pages * Bytes // 12,288
 )
 
 // CompressionRatio represents the R96 compression ratio (3/8)
 const CompressionRatio = float64(RClasses) / float64(Bytes)
 
 // Basic UOR functions
-func GetPages() uint32   { Init(); return uint32(C.lean_uor_pages_minimal()) }
-func GetBytes() uint32   { Init(); return uint32(C.lean_uor_bytes_minimal()) }
+func GetPages() uint32    { Init(); return uint32(C.lean_uor_pages_minimal()) }
+func GetBytes() uint32    { Init(); return uint32(C.lean_uor_bytes_minimal()) }
 func GetRClasses() uint32 { Init(); return uint32(C.lean_uor_rclasses_minimal()) }
 
 // R96Classify maps a byte to one of 96 resonance classes
-func R96Classify(b byte) byte { 
-	Init(); 
-	return byte(C.lean_uor_r96_classify_minimal(C.uint8_t(b))) 
+func R96Classify(b byte) byte {
+	Init()
+	return byte(C.lean_uor_r96_classify_minimal(C.uint8_t(b)))
 }
 
 // PhiEncode encodes page and byte coordinates into a 32-bit code
-func PhiEncode(page, by byte) uint32 { 
-	Init(); 
-	return uint32(C.lean_uor_phi_encode_minimal(C.uint8_t(page), C.uint8_t(by))) 
+func PhiEncode(page, by byte) uint32 {
+	Init()
+	return uint32(C.lean_uor_phi_encode_minimal(C.uint8_t(page), C.uint8_t(by)))
 }
 
 // PhiPage extracts the page component from a Phi code
-func PhiPage(code uint32) byte { 
-	Init(); 
-	return byte(C.lean_uor_phi_page_minimal(C.uint32_t(code))) 
+func PhiPage(code uint32) byte {
+	Init()
+	return byte(C.lean_uor_phi_page_minimal(C.uint32_t(code)))
 }
 
 // PhiByte extracts the byte component from a Phi code
-func PhiByte(code uint32) byte { 
-	Init(); 
-	return byte(C.lean_uor_phi_byte_minimal(C.uint32_t(code))) 
+func PhiByte(code uint32) byte {
+	Init()
+	return byte(C.lean_uor_phi_byte_minimal(C.uint32_t(code)))
 }
 
 // TruthZero checks if a budget value represents truth (conservation)
-func TruthZero(budget uint32) bool { 
-	Init(); 
-	return C.lean_uor_truth_zero_minimal(C.uint32_t(budget)) == 1 
+func TruthZero(budget uint32) bool {
+	Init()
+	return C.lean_uor_truth_zero_minimal(C.uint32_t(budget)) == 1
 }
 
 // TruthAdd checks if the sum of two values represents truth
-func TruthAdd(a, b uint32) bool { 
-	Init(); 
-	return C.lean_uor_truth_add_minimal(C.uint32_t(a), C.uint32_t(b)) == 1 
+func TruthAdd(a, b uint32) bool {
+	Init()
+	return C.lean_uor_truth_add_minimal(C.uint32_t(a), C.uint32_t(b)) == 1
 }
 
 // Runtime Types and Higher-Level API

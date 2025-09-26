@@ -148,6 +148,14 @@ ENV GOROOT="/usr/local/go"
 # Set zsh as the default shell
 ENV SHELL=/bin/zsh
 
+# Set default install prefix to user directory to avoid permission issues
+ENV PREFIX="/home/developer/.local"
+
+# Add user local directories to PATH and library search paths
+ENV PATH="/home/developer/.local/bin:${PATH}"
+ENV LD_LIBRARY_PATH="/home/developer/.local/lib:${LD_LIBRARY_PATH}"
+ENV PKG_CONFIG_PATH="/home/developer/.local/lib/pkgconfig:${PKG_CONFIG_PATH}"
+
 # Create workspace directory
 WORKDIR /workspace
 

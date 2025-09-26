@@ -30,8 +30,8 @@ LIB_DIR := $(BUILD_DIR)/lib
 BIN_DIR := $(BUILD_DIR)/bin
 IR_DIR := $(BUILD_DIR)/ir
 
-# Installation directories
-PREFIX ?= /usr/local
+# Installation directories (default to user directory to avoid permission issues)
+PREFIX ?= $(HOME)/.local
 EXEC_PREFIX ?= $(PREFIX)
 LIBDIR ?= $(EXEC_PREFIX)/lib
 INCLUDEDIR ?= $(PREFIX)/include
