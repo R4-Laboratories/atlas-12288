@@ -52,9 +52,10 @@ RMDIR ?= rm -rf
 
 # Lean configuration
 LEAN_OPTS ?= 
-ifeq ($(BUILD_TYPE),debug)
-	LEAN_OPTS += --debug
-endif
+# TODO: add `--debug` flag back in
+# ifeq ($(BUILD_TYPE),debug)
+# 	LEAN_OPTS += --debug
+# endif
 
 # C/C++ flags
 CFLAGS ?= -O2 -g

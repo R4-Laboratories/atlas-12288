@@ -9,6 +9,17 @@ SUBDIRS := lean ffi runtime tests pkg
 # Main targets
 .PHONY: all clean test install uninstall lean ffi runtime tests check format
 
+
+dockerup:
+	$(call print_header, "Starting Docker container")
+	$(Q)docker-compose up -d
+	$(call print_success, "Docker container started")
+
+dockerdown:
+	$(call print_header, "Stopping Docker container")
+	$(Q)docker-compose down
+	$(call print_success, "Docker container stopped")
+
 all: lean ffi runtime
 	$(call print_success, "Build complete")
 

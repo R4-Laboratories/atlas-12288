@@ -1,0 +1,30 @@
+# Devcontainer configuration for UOR Prime Structure FFI Development
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+      target: development
+    volumes:
+      - ..:/workspace:cached
+      # Mount language caches for faster builds
+      - go-cache:/home/developer/go/cache
+      - go-mod:/home/developer/go/pkg/mod
+      - rust-registry:/home/developer/.cargo/registry
+      - node-modules:/workspace/node_modules
+    working_dir: /workspace
+    command: sleep infinity
+    stdin_open: true
+    tty: true
+    environment:
+      - BUILD_TYPE=debug
+      - VERBOSE=1
+      - NO_COLOR=0
+    # Restart policy for development
+    restart: unless-stopped
+
+volumes:
+  go-cache:
+  go-mod:
+  rust-registry:
+  node-modules:

@@ -1,7 +1,0 @@
-{"plugins":
- ["/workspaces/atlas-12288/.lake/build/lib/lean/UOR_Prime_Structure.so"],
- "options": {},
- "name": "UOR.Atlas.Core",
- "isModule": false,
- "importArts": {},
- "dynlibs": []}

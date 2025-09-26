@@ -176,4 +176,4 @@ gen/
 **/build/
 **/dist/
 **/target/
-**/.lake/
+**/.lake/.lake/

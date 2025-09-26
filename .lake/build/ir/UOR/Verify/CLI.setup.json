@@ -1,6 +1,0 @@
-{"plugins": ["/workspaces/atlas-12288/.lake/build/lib/libUOR.so"],
- "options": {},
- "name": "UOR.Verify.CLI",
- "isModule": false,
- "importArts": {},
- "dynlibs": []}
